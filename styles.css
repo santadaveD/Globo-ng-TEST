@@ -1,0 +1,38 @@
+:root{--deep:#0f3d2e;--green:#1a9e55;--mint:#e7f5ed;--ink:#14201a;--mute:#5d6b63;--line:#dbe6df;--bg:#fff;--card:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1511;--card:#12201a;--ink:#eaf4ee;--mute:#9db2a6;--line:#24372d;--mint:#173226}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3,.logo{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;margin:0}
+a{color:inherit}
+.top{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--deep);color:#fff;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.logo{font-size:1.5rem;font-weight:800;text-decoration:none;margin-right:auto}.logo span{color:#6fe0a0}
+.top nav{display:none;gap:16px;font-size:.95rem}.top nav a{text-decoration:none;opacity:.9}.top nav a:hover{opacity:1;text-decoration:underline}
+.btn{display:inline-block;background:var(--green);color:#fff;border:0;border-radius:10px;padding:12px 18px;font:600 1rem system-ui;text-decoration:none;cursor:pointer;text-align:center}
+.btn.small{padding:8px 14px}.btn.wa{background:#1fa855;width:100%}.btn.ghost{background:var(--mint);color:var(--deep)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #6fe0a0;outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.hero{background:var(--deep);color:#fff;padding:28px 16px 32px}.hero .wrap{padding:0}
+.hero h1{font-size:2.1rem;font-weight:800;max-width:14ch}.hero p{margin:10px 0 18px;opacity:.9;max-width:36ch}
+.search{display:flex;gap:8px}.search input{flex:1;min-width:0;border:0;border-radius:10px;padding:13px 14px;font-size:1rem}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cat{border-radius:16px;padding:18px 14px;background:var(--mint);text-decoration:none;min-height:110px;display:flex;flex-direction:column;justify-content:space-between}
+.cat b{font:700 1.1rem 'Bricolage Grotesque',system-ui}.cat small{color:var(--mute)}.cat .e{font-size:2rem}
+.cat.buy{background:var(--deep);color:#fff}.cat.buy small{color:#bfe6cf}
+h2{font-size:1.3rem;margin:26px 0 12px}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+.card{display:flex;gap:12px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px;text-decoration:none}
+.thumb{flex:0 0 84px;height:84px;border-radius:10px;background:var(--mint);display:grid;place-items:center;font-size:2.2rem}
+.card h3{font-size:1rem;font-weight:600;font-family:system-ui}.price{font-weight:700;color:var(--green);margin-top:2px}
+.meta{font-size:.85rem;color:var(--mute)}.tag{display:inline-block;font-size:.75rem;background:var(--mint);color:var(--deep);padding:2px 8px;border-radius:99px;margin-right:6px}
+.tag.lostt{background:#fff1d6;color:#7a4b00}.tag.found{background:#dcecff;color:#0d4a8a}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}.chip{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:7px 14px;text-decoration:none;font-size:.9rem}.chip.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.detail .big{height:200px;border-radius:16px;background:var(--mint);display:grid;place-items:center;font-size:5rem}
+.detail h1{font-size:1.6rem;margin:14px 0 4px}.detail .price{font-size:1.4rem}
+.box{background:var(--mint);border-radius:12px;padding:12px 14px;margin:14px 0;font-size:.92rem}
+form{display:grid;gap:14px}label{display:grid;gap:5px;font-weight:600;font-size:.92rem}
+input,select,textarea{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.err{color:#b3261e;font-size:.85rem;font-weight:400}.empty{text-align:center;color:var(--mute);padding:30px 10px}
+footer{text-align:center;color:var(--mute);font-size:.85rem;padding:30px 16px}
+@media(min-width:700px){.top nav{display:flex}.grid{grid-template-columns:1fr 1fr}.cats{grid-template-columns:repeat(4,1fr)}.hero h1{font-size:3rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+[hidden]{display:none!important}

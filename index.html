@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Globo.ng – Your campus marketplace</title>
+<meta name="claude:search" content="Globo.ng is a mobile-first campus marketplace demo for LASUSTECH, Ikorodu, Lagos. Browse sample listings to buy and sell, local businesses, professionals and services, and lost and found items, and contact sellers on WhatsApp. Deep green and white design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><a class="logo" href="#/">Globo<span>.ng</span></a>
+<nav><a href="#/browse/buy">Buy &amp; Sell</a><a href="#/browse/business">Businesses</a><a href="#/browse/pro">Professionals</a><a href="#/browse/lost">Lost &amp; Found</a></nav>
+<button class="btn small ghost" id="auth" hidden>Sign in</button><a class="btn small" href="#/post">Post</a></header>
+<main id="app"></main>
+<footer>Globo.ng demo · LASUSTECH, Ikorodu · Sample and approved listings<br><a id="adminlink" href="#/admin" hidden>Admin</a></footer>
+<script src="https://www.gstatic.com/firebase10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebase10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebase10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="listings.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
