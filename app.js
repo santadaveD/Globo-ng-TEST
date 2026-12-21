@@ -90,8 +90,8 @@ function route(){
 }
 window.GloboTest={filterListings,normPhone,waLink,route};
 const authBtn=document.querySelector('#auth'),adm=document.querySelector('#adminlink');
-function paintAuth(){if(authBtn){authBtn.hidden=!Store.enabled;authBtn.textContent=Store.user?'Sign out':'Sign in'}if(adm)adm.hidden=!Store.isAdmin()}
-if(authBtn)authBtn.addEventListener('click',()=>Store.user?Store.signOut():Store.signIn());
+function paintAuth(){if(authBtn){authBtn.hidden=false;authBtn.textContent=Store.user?'Sign out':'Sign in'}if(adm)adm.hidden=!Store.isAdmin()}
+if(authBtn)authBtn.addEventListener('click',()=>{if(!Store.enabled){app.innerHTML='<div class="wrap"><h1>Sign-in is not connected</h1><div class="box err">'+esc(Store.error||'Unknown problem.')+'</div><a class="btn" href="#/">Back to home</a></div>';return}Store.user?Store.signOut():Store.signIn()});paintAuth();
 Store.onAuth(()=>{paintAuth();route()});
 if(Store.enabled)Store.loadApproved().then(l=>{setReal(l);route()}).catch(e=>console.error(e));
 addEventListener('hashchange',route);route();

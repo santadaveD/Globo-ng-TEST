@@ -13,10 +13,10 @@ S.submit=rec=>db.collection('listings').add(Object.assign({},rec,{status:'pendin
 S.setStatus=(id,st)=>db.collection('listings').doc(id).update({status:st});
 S.remove=id=>db.collection('listings').doc(id).delete();
 try{
-  if(window.firebase&&cfg&&cfg.projectId){
-    firebase.initializeApp(cfg);auth=firebase.auth();db=firebase.firestore();S.enabled=true;
-    auth.onAuthStateChanged(u=>{S.user=u;S.cbs.forEach(f=>f(u))});
-  }
-}catch(e){console.error(e);S.enabled=false}
+  if(!window.firebase)S.error='The Firebase library did not load. Check your internet or turn off ad blockers.';
+  else if(!cfg||!cfg.projectId)S.error='firebase-config.js has a mistake. Check the quotes and commas.';
+  else{firebase.initializeApp(cfg);auth=firebase.auth();db=firebase.firestore();S.enabled=true;
+    auth.onAuthStateChanged(u=>{S.user=u;S.cbs.forEach(f=>f(u))});}
+}catch(e){console.error(e);S.enabled=false;S.error='Firebase error: '+e.message}
 window.Store=S;
 })();
